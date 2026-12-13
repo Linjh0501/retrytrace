@@ -2,13 +2,13 @@
 
 **Which tool calls did your coding agent repeat, and did the result change?** Open a Claude Code or Codex session in one offline HTML file. Trace each repeat back to its previous call and the exact lines in your log.
 
-**[Download RetryTrace.html](https://raw.githubusercontent.com/Linjh0501/retrytrace/main/RetryTrace.html)** · [简体中文](README.zh-CN.md) · [How matching works](docs/method.md) · [CI guide](docs/ci.md)
+**[Download RetryTrace.html](https://github.com/Linjh0501/retrytrace/releases/latest/download/RetryTrace.html)** · [简体中文](README.zh-CN.md) · [How matching works](docs/method.md) · [CI guide](docs/ci.md)
 
 ![A Claude Code example with 24 tool calls, 11 unchanged results and 3 errors. Arcs connect repeats.](docs/preview.svg)
 
 ## Try the built-in example
 
-Double-click **RetryTrace.html** from the download or the repository root. If your browser displays the source, right-click the download link and choose **Save link as**. Keep the `.html` extension. The page runs locally with no server, external requests or API key.
+Double-click **RetryTrace.html** from the download or the repository root. The page runs locally with no server, external requests or API key. You can verify the download against the SHA-256 digest on the [release page](https://github.com/Linjh0501/retrytrace/releases/latest).
 
 The page opens with [before.jsonl](examples/before.jsonl), a synthetic debugging session. Select **#12** in the call map and follow the **← #7** link. The same test failed at calls **#4**, **#7** and **#12**. After an edit at **#13**, the test passed at **#15**.
 
@@ -57,7 +57,7 @@ Same results in the current session
   Line 27 matches line 21  (shell, 30 bytes)
 ```
 
-Use `-` for stdin or `--json` for a structured report. To fail a check when the repeat count rises, add `--max-increase 0` with a baseline. See the [CI guide](docs/ci.md) for thresholds and exit codes, and the [matching rules](docs/method.md) for limitations.
+Use `-` for stdin or `--json` for a structured report. To fail a check when the repeat count rises, add `--max-increase 0` with a baseline. Add `--strict` to flag parser warnings, missing results and unknown repeats. See the [CI guide](docs/ci.md) for thresholds and exit codes, and the [matching rules](docs/method.md) for limitations.
 
 ## Development
 

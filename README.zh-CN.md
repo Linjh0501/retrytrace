@@ -2,13 +2,13 @@
 
 **AI 编程助手反复调用同一个工具，结果变了吗？** 双击一个 HTML 文件，就能离线查看 Claude Code 和 Codex 的会话记录，找到每次重复调用对应的上一次调用，以及它们在原始日志里的行号。
 
-**[下载 RetryTrace.html](https://raw.githubusercontent.com/Linjh0501/retrytrace/main/RetryTrace.html)** · [English](README.md) · [匹配规则](docs/method.md) · [CI 使用指南](docs/ci.md)
+**[下载 RetryTrace.html](https://github.com/Linjh0501/retrytrace/releases/latest/download/RetryTrace.html)** · [English](README.md) · [匹配规则](docs/method.md) · [CI 使用指南](docs/ci.md)
 
 ![Claude Code 示例共 24 次工具调用，其中 11 次重复调用的结果相同，3 次调用失败。弧线连接重复调用。](docs/preview.zh.svg)
 
 ## 先试试内置示例
 
-双击下载好的 **RetryTrace.html**，或直接打开仓库根目录里的同名文件。如果浏览器显示源码，请右键点击下载链接，选择「链接另存为」，保留 `.html` 扩展名。整个页面在本机运行，无需启动服务器或提供 API 密钥，也不会发起外部请求。
+双击下载好的 **RetryTrace.html**，或直接打开仓库根目录里的同名文件。整个页面在本机运行，无需启动服务器或提供 API 密钥，也不会发起外部请求。可以用[发布页](https://github.com/Linjh0501/retrytrace/releases/latest)提供的 SHA-256 校验下载文件。
 
 默认打开的是一段模拟排错过程的[示例日志](examples/before.jsonl)。在调用图上选中 **#12**，点击详情里的 **← #7** 往回看。第 **4、7、12** 次调用跑的是同一个测试，三次都报了相同的错。第 **13** 次调用修改了代码，到了第 **15** 次，测试通过了。
 
@@ -57,7 +57,7 @@ Same results in the current session
   Line 27 matches line 21  (shell, 30 bytes)
 ```
 
-用 `-` 从标准输入读取日志，或加 `--json` 输出结构化报告。指定基准文件后，加上 `--max-increase 0`，就能在结果相同的重复调用次数增加时让检查失败。阈值和退出码详见 [CI 使用指南](docs/ci.md)，算法和限制见[匹配规则](docs/method.md)。
+用 `-` 从标准输入读取日志，或加 `--json` 输出结构化报告。指定基准文件后，加上 `--max-increase 0`，就能在结果相同的重复调用次数增加时让检查失败。加上 `--strict`，出现解析警告、结果缺失或无法判断的重复调用时，检查也会失败。阈值和退出码详见 [CI 使用指南](docs/ci.md)，算法和限制见[匹配规则](docs/method.md)。
 
 ## 开发
 
