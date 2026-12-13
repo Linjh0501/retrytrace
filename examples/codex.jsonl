@@ -1,0 +1,14 @@
+{"type":"session_meta","payload":{"id":"synthetic-codex"}}
+{"timestamp":"2026-01-02T12:00:01.000Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"git status --short\"}","call_id":"sample_0"}}
+{"timestamp":"2026-01-02T12:00:02.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"sample_0","output":"Chunk ID: demo-0\nWall time: 0.1 seconds\nProcess exited with code 0\nOutput:\n M src/money.js\n"}}
+{"timestamp":"2026-01-02T12:00:03.000Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"node --test\"}","call_id":"sample_1"}}
+{"timestamp":"2026-01-02T12:00:04.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"sample_1","output":"Chunk ID: demo-1\nWall time: 0.2 seconds\nProcess exited with code 1\nOutput:\nFAIL rounding\n"}}
+{"timestamp":"2026-01-02T12:00:05.000Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"git status --short\"}","call_id":"sample_2"}}
+{"timestamp":"2026-01-02T12:00:06.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"sample_2","output":"Chunk ID: demo-2\nWall time: 0.3 seconds\nProcess exited with code 0\nOutput:\n M src/money.js\n"}}
+{"timestamp":"2026-01-02T12:00:07.000Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"node --test\"}","call_id":"sample_3"}}
+{"timestamp":"2026-01-02T12:00:08.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"sample_3","output":"Chunk ID: demo-3\nWall time: 0.4 seconds\nProcess exited with code 1\nOutput:\nFAIL rounding\n"}}
+{"timestamp":"2026-01-02T12:00:09.000Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"node --test\"}","call_id":"sample_4"}}
+{"timestamp":"2026-01-02T12:00:10.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"sample_4","output":"Chunk ID: demo-4\nWall time: 0.5 seconds\nProcess exited with code 0\nOutput:\nPASS rounding\n"}}
+{"timestamp":"2026-01-02T12:00:11.000Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"node --test\"}","call_id":"sample_5"}}
+{"timestamp":"2026-01-02T12:00:12.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"sample_5","output":"Chunk ID: demo-5\nWall time: 0.6 seconds\nProcess exited with code 0\nOutput:\nPASS rounding\n"}}
+{"timestamp":"2026-01-02T12:00:13.000Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"node --test\"}","call_id":"sample_6"}}

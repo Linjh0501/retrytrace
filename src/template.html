@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>RetryTrace · Claude Code &amp; Codex</title>
+<link rel="icon" href="data:,">
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#c0f66b"/><path d="M6 24a12 12 0 0 1 24 0M11 24a7 7 0 0 1 14 0M16 24a2 2 0 0 1 4 0" stroke="#14191e" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>RetryTrace</div>
+    <div class="tools">
+      <span class="offline"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span data-i="Local only|仅在本机运行"></span></span>
+      <button id="lang" class="plain"></button>
+      <button id="info" class="plain" data-i="Guide|使用指南"></button>
+      <button id="open" class="primary"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 16V3M6 9l6-6 6 6M4 14v6h16v-6"/></svg><span data-i="Open JSONL|打开 JSONL"></span></button>
+    </div>
+  </div>
+</header>
+<input type="file" id="file" accept=".jsonl,.ndjson,.json,.txt" hidden>
+<main class="wrap">
+  <noscript>RetryTrace requires JavaScript. Analysis runs locally in your browser.</noscript>
+  <p role="alert" id="notice" hidden></p>
+  <div class="intro">
+    <div>
+      <div class="eyebrow" id="source"></div>
+      <h1 id="headline"></h1>
+      <div id="caption"></div>
+    </div>
+    <div class="tools" id="actions">
+      <button id="compare" class="secondary"></button>
+      <button id="share" class="secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9"><path d="M12 3v13M6 10l6 6 6-6M4 15v6h16v-6"/></svg>
+        <span data-i="Export|导出"></span>
+      </button>
+    </div>
+  </div>
+  <div id="compareBar" hidden></div>
+  <div id="warnings" hidden></div>
+  <section class="panel map-panel">
+    <div id="summary"></div>
+    <div class="map-box">
+      <div class="map-title">
+        <strong data-i="Call map|调用图"></strong>
+        <div class="legend">
+          <span><i></i><span data-i="First|首次"></span></span>
+          <span><i class="same"></i><span data-i="Same|相同"></span></span>
+          <span><i class="changed"></i><span data-i="Changed|变化"></span></span>
+          <span><i class="unknown"></i><span data-i="Unknown|未知"></span></span>
+          <span><i class="error"></i><span data-i="Error|错误"></span></span>
+        </div>
+      </div>
+      <div id="map"></div>
+      <div id="nav"></div>
+    </div>
+  </section>
+  <div class="lower">
+    <section class="panel list">
+      <div class="row list-head">
+        <h2 data-i="Tool calls|工具调用"></h2>
+        <label class="revealer"><input type="checkbox" id="reveal"><span data-i="Show inputs|显示入参"></span></label>
+      </div>
+      <div id="filters"></div>
+      <div id="rows"></div>
+      <div id="pages" class="row"></div>
+    </section>
+    <section class="panel inspect">
+      <h2 data-i="Inspect call|调用详情"></h2>
+      <div id="inspector" aria-live="polite"></div>
+    </section>
+  </div>
+  <footer><span>RetryTrace 0.1.0 · MIT</span><button id="reset" class="plain" data-i="Clear &amp; load example|清空并载入示例"></button></footer>
+</main>
+<div id="drop" hidden data-i="Drop one session here|拖入单个会话文件"></div>
+<dialog id="modal">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <div id="dialogBody"></div>
+</dialog>
+<script>
+/* SOURCE */
+</script>
+</body>
+</html>

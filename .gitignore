@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.env*
+*.log
+*.jsonl
+!examples/before.jsonl
+!examples/after.jsonl
+!examples/codex.jsonl
+retrytrace-report.*
+retrytrace-card.svg
+coverage/
+.tmp/

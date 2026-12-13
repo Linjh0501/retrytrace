@@ -1,0 +1,20 @@
+{
+  "name": "retrytrace",
+  "version": "0.1.0",
+  "description": "Find tool calls with unchanged results in Claude Code and Codex session logs.",
+  "license": "MIT",
+  "private": true,
+  "bin": {
+    "retrytrace": "bin/retrytrace.js"
+  },
+  "main": "src/core.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "demo": "node bin/retrytrace.js --demo"
+  },
+  "repository": "github:Linjh0501/retrytrace"
+}
